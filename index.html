@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5e9ed">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A very unserious little introduction. Oscar approved, naturally.">
+  <meta property="og:title" content="Oscar approved. Curiosity encouraged.">
+  <meta property="og:description" content="You made it off the dating app. Let's see where this goes.">
+  <meta property="og:type" content="website">
+  <title>Oscar approved | A little detour with Kunal</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="images/oscar.png" as="image">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span>♡</span><span>✧</span><span>♡</span><span>✧</span></div>
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Oscar approved, start again"><span class="brand-mark" aria-hidden="true">✳</span> oscar approved<span class="brand-period">.</span></a>
+      <span class="header-note">a little off-app adventure</span>
+      <button class="quiet-button playback-toggle" id="playback-toggle" type="button" aria-label="Pause story" aria-pressed="false">Pause</button>
+      <button class="quiet-button" id="restart" type="button" aria-label="Restart the story">Start over</button>
+    </header>
+
+    <main id="main">
+      <div id="progress" class="progress" role="img" aria-label="Story progress"></div>
+      <section class="story" id="story" aria-labelledby="headline" aria-describedby="tap-hint" aria-live="polite" aria-atomic="true" tabindex="0">
+        <div class="story-copy">
+          <p class="eyebrow" id="eyebrow">A VERY UNSERIOUS WARNING</p>
+          <h1 id="headline" tabindex="-1">You're very <em>naïve.</em></h1>
+          <p class="lede" id="lede">You clicked a link from a guy on Hinge. Anyone could hack you.</p>
+          <p class="aside" id="aside">Oscar would like a word about your internet decisions.</p>
+          <div id="extras" class="extras"></div>
+        </div>
+        <div class="artwork" id="artwork">
+          <span class="doodle doodle-star" aria-hidden="true">✳</span>
+          <span class="doodle doodle-heart" aria-hidden="true">♡</span>
+          <figure class="photo-card" id="photo-card">
+            <div class="photo-window" id="photo-window"><img id="story-image" src="images/oscar.png" alt="Oscar, a fluffy dog, tucked into a blanket" fetchpriority="high"></div>
+            <figcaption id="caption">Oscar. Head of suspicious links.</figcaption>
+          </figure>
+          <span class="sticker" id="sticker">OSCAR<br>APPROVED ✓</span>
+        </div>
+      </section>
+      <p class="tap-hint" id="tap-hint">Plays automatically · tap to skip · hold to pause</p>
+    </main>
+    <footer><span>made by Kunal, supervised by Oscar</span><span>just flirting. no hacking.</span></footer>
+  </div>
+  <div class="ticker" id="ticker" hidden aria-hidden="true"><div>Lady, you'll be hacked one day. ♡ But today, you just got my number. ♡ Lady, you'll be hacked one day. ♡ But today, you just got my number. ♡</div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">This little story needs JavaScript. Enable it, then reload to meet Oscar and continue.</div></noscript>
+</body>
+</html>
