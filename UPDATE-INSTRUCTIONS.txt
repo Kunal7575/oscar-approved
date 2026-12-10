@@ -1,7 +1,3 @@
-Oscar Approved: comedy update
+Oscar Approved: corrected version2
 
-Replace only index.html, script.js, and styles.css in your existing repository root. Keep the images folder, favicon.svg, _headers, music.mp3, robots.txt, netlify.toml, netlify/functions, and your existing Netlify environment variables. The scene is embedded as inline SVG; no additional image files are needed.
-
-Chapters 4 and 5 now feature the dog/cat gag and reaction question. The final date form and its notification code remain unchanged.
-
-Commit and push, then let your existing Netlify deployment rebuild. This is a frontend patch, not a complete repository.
+Upload the contents (not the enclosing folder) to the GitHub repository root. For existing installs only script.js, netlify.toml, and netlify/functions/date-response.mjs need replacing/adding. Preserve the directory structure. Netlify must be connected to GitHub. Set POWER_AUTOMATE_URL in Netlify environment variables (Functions or All scopes, production), using a newly regenerated personal flow URL. Redeploy. No URL belongs in public JS. The flow must accept seven string fields and return HTTP 200 with {"ok":true} after sending email. Check Cloud compute > Functions for date-response. Opening /.netlify/functions/date-response in a browser should return 405 POST required; this is a safe availability test. Then test the form and check run history. No live email was sent during local testing. The endpoint is public; use rate limiting before broad sharing. Retries may duplicate emails.

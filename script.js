@@ -55,12 +55,12 @@ $('decline').addEventListener('click',decline);
 function decline(){if(answer!=='pending')return;answer='no';$('date-card').hidden=true;$('declined-card').hidden=false;$('reconsider').focus({preventScroll:true});}
 $('reconsider').addEventListener('click',()=>{answer='pending';dodges=0;lastDodge=-Infinity;$('no').hidden=false;$('no').style.transform='';$('choices').classList.remove('dodging','no-gone');$('date-card').hidden=false;$('declined-card').hidden=true;$('chase-note').textContent='';$('yes').focus({preventScroll:true});});
 // Direct browser integration: this URL is public to anyone who can access the site.
-const POWER_AUTOMATE_URL = 'https://defaultbe62a12b2cad49a1a5fa85f4f3156a.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/f7c738a47b7f4ed399710efd0e865a0f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=eyJ8EVO1nccFWfbHJWgc_yIEUctebUAAS4ak2_AukFw';
+const NOTIFICATION_ENDPOINT = '/.netlify/functions/date-response';
 async function sendEvent(event, eventId, details = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch(POWER_AUTOMATE_URL, {
+    const response = await fetch(NOTIFICATION_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -75,7 +75,10 @@ async function sendEvent(event, eventId, details = {}) {
       signal: controller.signal
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || data.ok !== true) throw new Error('Notification not confirmed');
+    if (!response.ok || data.ok !== true) {
+      console.error('Notification failed:', response.status, data.error || 'Unexpected response', data.upstreamStatus || '');
+      throw new Error('Notification not confirmed');
+    }
   } finally {
     clearTimeout(timer);
   }

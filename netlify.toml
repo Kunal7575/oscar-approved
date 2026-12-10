@@ -1,2 +1,6 @@
 [build]
-  publish = "."
+  command = "rm -rf .site && mkdir -p .site && cp index.html styles.css script.js .site/ && for f in music.mp3 favicon.svg robots.txt _headers; do if [ -f \"$f\" ]; then cp \"$f\" .site/; fi; done && if [ -d images ]; then cp -R images .site/; fi"
+  publish = ".site"
+
+[functions]
+  directory = "netlify/functions"
