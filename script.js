@@ -54,7 +54,32 @@ $('no').addEventListener('click',e=>{if(e.detail!==0&&!reduced.matches){if(perfo
 $('decline').addEventListener('click',decline);
 function decline(){if(answer!=='pending')return;answer='no';$('date-card').hidden=true;$('declined-card').hidden=false;$('reconsider').focus({preventScroll:true});}
 $('reconsider').addEventListener('click',()=>{answer='pending';dodges=0;lastDodge=-Infinity;$('no').hidden=false;$('no').style.transform='';$('choices').classList.remove('dodging','no-gone');$('date-card').hidden=false;$('declined-card').hidden=true;$('chase-note').textContent='';$('yes').focus({preventScroll:true});});
-async function sendEvent(event,eventId,details={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch('/.netlify/functions/date-response',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,eventId,requestId,...details}),signal:controller.signal});const data=await response.json().catch(()=>({}));if(!response.ok||data.ok!==true)throw new Error('Notification not confirmed');}finally{clearTimeout(timer);}}
+// Direct browser integration: this URL is public to anyone who can access the site.
+const POWER_AUTOMATE_URL = 'https://defaultbe62a12b2cad49a1a5fa85f4f3156a.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/f7c738a47b7f4ed399710efd0e865a0f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=eyJ8EVO1nccFWfbHJWgc_yIEUctebUAAS4ak2_AukFw';
+async function sendEvent(event, eventId, details = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(POWER_AUTOMATE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event,
+        eventId,
+        requestId,
+        contact: details.contact || '',
+        message: details.message || '',
+        source: 'oscar-approved',
+        receivedAt: new Date().toISOString()
+      }),
+      signal: controller.signal
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.ok !== true) throw new Error('Notification not confirmed');
+  } finally {
+    clearTimeout(timer);
+  }
+}
 async function notifyInterest(){if(interestState==='sending'||interestState==='sent')return;interestState='sending';$('response-status').textContent='Kunal is being notified...';$('response-copy').textContent='Leave your contact details and a little message while the notification is sent.';$('retry-interest').hidden=true;try{await sendEvent('date_accepted',requestId);interestState='sent';$('response-status').textContent='Kunal has been notified!';$('response-copy').textContent='Leave a message and a way for Kunal to reach you.';}catch{interestState='error';$('response-status').textContent='Notification not confirmed';$('response-copy').textContent='Try again, send your contact below, or message Kunal on Instagram.';$('retry-interest').hidden=false;}}
 $('yes').addEventListener('click',()=>{if(answer!=='pending')return;answer='yes';requestId=uid();$('date-card').hidden=true;$('response-card').hidden=false;$('response-title').focus({preventScroll:true});notifyInterest();});$('retry-interest').addEventListener('click',notifyInterest);
 $('message-form').addEventListener('submit',async e=>{e.preventDefault();if(messageState==='sending'||messageState==='sent')return;const contact=$('contact').value.trim(),message=$('message').value.trim();if(!contact){$('form-status').textContent='Please include a way to reach you.';$('contact').focus();return;}messageId ||= uid();messageState='sending';$('send').disabled=true;$('contact').readOnly=true;$('message').readOnly=true;$('form-status').textContent='Sending your message...';try{await sendEvent('date_message',messageId,{contact,message});messageState='sent';$('form-status').textContent='Your message has been sent. Kunal has your contact details!';$('send').textContent='Sent';$('contact').value='';$('message').value='';}catch{messageState='error';$('send').disabled=false;$('contact').readOnly=false;$('message').readOnly=false;$('form-status').textContent='Delivery could not be confirmed. Try again or message Kunal directly on Instagram.';}});
