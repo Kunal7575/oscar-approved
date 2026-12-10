@@ -1,0 +1,7 @@
+Oscar Approved: comedy update
+
+Replace only index.html, script.js, and styles.css in your existing repository root. Keep the images folder, favicon.svg, _headers, music.mp3, robots.txt, netlify.toml, netlify/functions, and your existing Netlify environment variables. The scene is embedded as inline SVG; no additional image files are needed.
+
+Chapters 4 and 5 now feature the dog/cat gag and reaction question. The final date form and its notification code remain unchanged.
+
+Commit and push, then let your existing Netlify deployment rebuild. This is a frontend patch, not a complete repository.

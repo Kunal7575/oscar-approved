@@ -1,57 +1,77 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5e9ed">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="A very unserious little introduction. Oscar approved, naturally.">
-  <meta property="og:title" content="Oscar approved. Curiosity encouraged.">
-  <meta property="og:description" content="You made it off the dating app. Let's see where this goes.">
-  <meta property="og:type" content="website">
-  <title>Oscar approved | A little detour with Kunal</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preload" href="images/oscar.png" as="image">
-  <script src="script.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f5ed"><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A little off-app adventure, Oscar approved."><meta property="og:title" content="Oscar approved. A little off-app adventure."><meta property="og:description" content="Six little scenes. One very important question.">
+<title>Oscar approved · A little detour with Kunal</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><span>♡</span><span>✧</span><span>♡</span><span>✧</span></div>
-  <div id="celebration" class="celebration" aria-hidden="true"></div>
-  <div class="site-shell">
-    <header class="masthead">
-      <a class="brand" href="./" aria-label="Oscar approved, start again"><span class="brand-mark" aria-hidden="true">✳</span> oscar approved<span class="brand-period">.</span></a>
-      <span class="header-note">a little off-app adventure</span>
-      <button class="quiet-button playback-toggle" id="playback-toggle" type="button" aria-label="Pause story" aria-pressed="false">Pause</button>
-      <button class="quiet-button" id="restart" type="button" aria-label="Restart the story">Start over</button>
-    </header>
-
-    <main id="main">
-      <div id="progress" class="progress" role="img" aria-label="Story progress"></div>
-      <section class="story" id="story" aria-labelledby="headline" aria-describedby="tap-hint" aria-live="polite" aria-atomic="true" tabindex="0">
-        <div class="story-copy">
-          <p class="eyebrow" id="eyebrow">A VERY UNSERIOUS WARNING</p>
-          <h1 id="headline" tabindex="-1">You're very <em>naïve.</em></h1>
-          <p class="lede" id="lede">You clicked a link from a guy on Hinge. Anyone could hack you.</p>
-          <p class="aside" id="aside">Oscar would like a word about your internet decisions.</p>
-          <div id="extras" class="extras"></div>
-        </div>
-        <div class="artwork" id="artwork">
-          <span class="doodle doodle-star" aria-hidden="true">✳</span>
-          <span class="doodle doodle-heart" aria-hidden="true">♡</span>
-          <figure class="photo-card" id="photo-card">
-            <div class="photo-window" id="photo-window"><img id="story-image" src="images/oscar.png" alt="Oscar, a fluffy dog, tucked into a blanket" fetchpriority="high"></div>
-            <figcaption id="caption">Oscar. Head of suspicious links.</figcaption>
-          </figure>
-          <span class="sticker" id="sticker">OSCAR<br>APPROVED ✓</span>
-        </div>
-      </section>
-      <p class="tap-hint" id="tap-hint">Plays automatically · tap to skip · hold to pause</p>
-    </main>
-    <footer><span>made by Kunal, supervised by Oscar</span><span>just flirting. no hacking.</span></footer>
-  </div>
-  <div class="ticker" id="ticker" hidden aria-hidden="true"><div>Lady, you'll be hacked one day. ♡ But today, you just got my number. ♡ Lady, you'll be hacked one day. ♡ But today, you just got my number. ♡</div></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><div class="noscript">This little story needs JavaScript. Enable it, then reload to meet Oscar and continue.</div></noscript>
-</body>
-</html>
+<div class="shell">
+<header class="masthead"><a class="brand" href="./"><span>Oscar <span class="brand-accent">approved.</span></span></a><div class="header-actions"><button id="play" class="quiet" type="button" aria-label="Pause autoplay"><span id="play-label">Pause</span></button><button id="restart" class="quiet" type="button">Restart</button></div></header>
+<main>
+<div class="progress-wrap"><span id="count" class="count">01 / 06</span><div id="progress" class="progress" aria-label="Story chapters"></div></div>
+<section id="story" class="story" aria-labelledby="headline">
+<div class="copy"><p class="eyebrow" id="eyebrow">A VERY UNSERIOUS WARNING</p><h1 id="headline">A link from <em>Hinge?</em></h1><p id="lede" class="lede">Bold move. Oscar has a few questions.</p><p id="aside" class="aside">A tiny background check before we continue.</p></div>
+<div class="artwork" id="artwork"><div class="photo-card"><div class="photo-window" id="photo-window"><div id="fallback" class="fallback" aria-hidden="true"><span id="fallback-icon">Photo</span><small>Photo unavailable</small></div><img id="photo" alt="" hidden><svg class="comedy-scene" id="comedy-scene" viewBox="0 0 420 340" role="img" aria-label="A puppy offers a bouquet to a cat. The cat lets out a white puff, and the puppy gives an unimpressed side-eye." hidden data-beat="0" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="comedy-bg" x2="0" y2="1"><stop stop-color="#fff4e7"/><stop offset="1" stop-color="#f4dfd0"/></linearGradient><g id="comedy-flower" stroke="#88484b" stroke-width="1.8"><path fill="#e98d93" d="M0-5C-18-19-22 2-9 5C-20 17-2 24 2 12C13 24 26 8 13 3C25-8 10-19 3-7Z"/><circle fill="#ffd987" cx="2" cy="3" r="5.5"/></g></defs>
+  <rect width="420" height="340" rx="14" fill="url(#comedy-bg)"/>
+  <path d="M0 278Q210 253 420 278V340H0Z" fill="#e8cbb7" opacity=".6"/>
+  <ellipse cx="105" cy="294" rx="76" ry="10" fill="#a9715e" opacity=".14"/><ellipse cx="320" cy="294" rx="64" ry="9" fill="#a9715e" opacity=".14"/>
+  <!-- Cat: tail, turned-away body, tiny innocent face. -->
+  <g id="comedy-cat" stroke="#59443f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="comedy-tail"><path d="M279 218Q244 191 257 162Q269 139 284 151Q289 159 279 166Q268 177 282 188L299 210" fill="none" stroke="#59443f" stroke-width="19"/><path d="M279 218Q244 191 257 162Q269 139 284 151Q289 159 279 166Q268 177 282 188L299 210" fill="none" stroke="#c5a09a" stroke-width="12"/></g>
+    <path d="M288 246Q278 274 286 290L310 290Q316 286 309 274L316 251" fill="#c5a09a"/><path d="M350 246Q360 268 355 291H333Q327 287 334 278L330 253" fill="#d5b2a9"/>
+    <path d="M275 218Q287 181 323 194Q357 183 369 224Q378 250 353 266Q326 281 291 262Q268 254 275 218Z" fill="#d5b2a9"/>
+    <path d="M288 210Q295 201 306 204M313 197L310 210M335 198L331 212" fill="none" stroke="#9e7773"/>
+    <path d="M337 185L332 146L356 158Q369 151 381 158L398 141L397 181Q411 197 399 214Q379 232 350 219Q330 211 337 185Z" fill="#d5b2a9"/>
+    <path d="M338 151L342 170L351 160M391 151L383 162L393 170" stroke="none" fill="#e89d9e"/>
+    <path d="M381 184q8-7 15 0M387 196l4 1-3 3M388 200q-3 6-9 3" fill="none" stroke-width="2.8"/>
+    <path d="M395 199l13-1M395 204l12 3" stroke-width="1.7"/>
+    <path d="M299 252q7 7 14 0" fill="none" stroke="#9e7773" stroke-width="2.2"/>
+  </g>
+  <!-- Puppy: body, floppy ears, bouquet, two expressions. -->
+  <g id="comedy-dog" stroke="#523d32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 254Q36 250 38 231Q40 222 46 231L67 242" fill="#b77c55"/>
+    <path d="M66 190Q108 179 147 207L149 265Q145 285 130 285L124 294H103L99 273L88 273L82 294H60Q54 291 59 280L54 239Q52 209 66 190Z" fill="#e6b17d"/>
+    <path d="M61 205Q94 216 140 205L146 250Q113 261 57 246Z" fill="#d65f58"/>
+    <path d="M57 245Q104 261 147 249" fill="none" stroke="#a44945" stroke-width="2"/>
+    <g id="comedy-dog-head">
+      <path d="M64 68Q26 71 24 113Q23 151 46 154Q57 151 65 126" fill="#a56a4d"/>
+      <path d="M147 68Q178 60 186 98Q193 132 173 151Q161 156 151 133" fill="#a56a4d"/>
+      <path d="M51 94Q60 55 108 56Q155 55 168 93Q174 111 170 130Q192 150 175 172Q158 198 111 197Q64 201 40 172Q24 151 45 134Q42 116 51 94Z" fill="#f3ca9d"/>
+      <path d="M77 130Q103 117 129 128Q156 140 152 163Q149 182 112 184Q75 182 65 161Q60 144 77 130Z" fill="#ffdfb8" stroke="none"/>
+      <path d="M104 134Q113 130 122 135Q125 139 116 146Q110 150 105 142Z" fill="#523d32" stroke-width="1.5"/>
+      <g id="comedy-happy" fill="#523d32"><path d="M65 111q11-13 23 0M131 110q11-13 23 0" fill="none" stroke-width="4.5"/><path d="M100 158q13 12 26-2" fill="none" stroke-width="3"/><path d="M70 91q12-6 21 1M132 91q12-6 20 1" fill="none" stroke-width="4"/></g>
+      <g id="comedy-side-eye" fill="#523d32"><path d="M58 92Q72 80 86 87L97 100Q96 108 89 103L77 94L63 101Q55 102 58 92Z" stroke="none"/><path d="M125 101Q140 86 155 92L163 102Q165 110 157 111L150 102L132 110Q124 111 125 101Z" stroke="none"/><path d="M62 118L99 127M124 130L160 136" fill="none" stroke-width="3.4"/><ellipse cx="90" cy="124" rx="4.5" ry="3.8" stroke="none"/><ellipse cx="151" cy="134" rx="4.5" ry="3.8" stroke="none"/><path d="M89 172l10 1" fill="none" stroke-width="3.6"/><path d="M57 137l-3 11M63 140l-2 10M69 143l-2 7" stroke="#c4827d" stroke-width="2.3"/><path d="M169 141q-10 16-6 23q3 5 7-2q3-8-1-21Z" fill="#fffdf8" stroke="none"/></g>
+    </g>
+    <g id="comedy-bouquet">
+      <path d="M145 241L181 182M145 241L153 171M145 241L204 193" fill="none" stroke="#66865c" stroke-width="4"/>
+      <path d="M164 210q-21-22-31-10q8 14 31 10M179 214q21-22 33-11q-9 14-33 11" fill="#80a66d" stroke="#52734d" stroke-width="2"/>
+      <path d="M131 196L199 210L157 261L139 262Z" fill="#f6e1b6" stroke="#a57d5e" stroke-width="2.5"/><path d="M141 205l16 49M190 213l-35 41" stroke="#c7a278" stroke-width="1.7"/>
+      <use href="#comedy-flower" x="151" y="175"/><use href="#comedy-flower" x="181" y="174"/><use href="#comedy-flower" x="203" y="195"/><use href="#comedy-flower" x="168" y="201"/>
+      <path d="M144 244q-13-9-15-1q-1 7 15 3q13 15 17 7q4-9-17-9" fill="#d96f72" stroke="#9f4d50" stroke-width="2"/>
+      <path d="M114 220Q126 213 138 230L148 241Q152 252 142 255Q134 258 120 245L108 239" fill="#e6b17d"/>
+    </g>
+  </g>
+  <!-- White, deliberately cartoonish puff. No sound or green smoke. -->
+  <g id="comedy-puff" fill="#fff" stroke="#d2c6be" stroke-width="2.1" stroke-linejoin="round">
+    <path d="M273 226Q255 212 243 223Q226 211 218 229Q199 222 193 239Q170 232 166 253Q150 262 165 275Q176 290 194 280Q211 294 224 279Q245 285 252 267Q275 270 279 253Q291 239 273 226Z"/>
+    <path d="M272 236l17-7M274 245l13 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="158" cy="238" r="6"/><circle cx="146" cy="269" r="4"/>
+  </g>
+  <g id="comedy-pffft"><text x="232" y="193" fill="#795a50" font-family="system-ui,sans-serif" font-weight="800" font-size="22" text-anchor="middle" transform="rotate(-10 232 193)">pffft.</text></g>
+  <g id="comedy-dots" fill="#795a50"><circle cx="77" cy="35" r="3.5"/><circle cx="92" cy="35" r="3.5"/><circle cx="107" cy="35" r="3.5"/></g>
+</svg></div><p id="caption" class="caption">Oscar. Head of quality control.</p><button id="comedy-replay" class="quiet comedy-replay" type="button" hidden>Replay the scene</button></div><div class="music-control" id="music-control" hidden><button type="button" id="music-toggle" class="quiet" aria-pressed="false">Play music</button><span id="music-note">A little background music</span></div></div>
+<div id="extras" class="extras" hidden>
+<div id="date-card" class="date-card"><h2>Want to go on a date?</h2><p>Coffee or a walk? I’m open to suggestions.</p><div id="choices" class="choices"><button id="yes" class="primary" type="button">Yes, let's do it</button><button id="no" class="no-button" type="button">No</button></div><p id="chase-note" class="chase-note" aria-live="polite"></p><button class="text-button" id="decline" type="button">Not right now</button><p class="privacy-note">Choosing Yes sends your interest to Kunal. Your contact details are only sent if you submit them below.</p></div>
+<div id="response-card" class="date-card response-card" hidden><div id="response-status" class="response-status" role="status" aria-live="polite"></div><h2 id="response-title" tabindex="-1">It's a date!</h2><p id="response-copy"></p><button id="retry-interest" class="secondary" type="button" hidden>Retry notification</button><form id="message-form"><label for="contact">How can Kunal reach you? <span>*</span></label><input id="contact" name="contact" type="text" autocomplete="off" maxlength="150" placeholder="Instagram @handle, phone, or email" required><label for="message">Leave a little message <span class="optional">optional</span></label><textarea id="message" name="message" rows="3" maxlength="1000" placeholder="Coffee sounds good! I'm free this weekend…"></textarea><p class="privacy-note">Your contact and message will be sent to Kunal only when you press Send. Please don't include sensitive information.</p><button id="send" class="primary send" type="submit">Send to Kunal</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p></form></div>
+<div id="declined-card" class="date-card" hidden><h2>All good.</h2><p>Thanks for stopping by.</p><button id="reconsider" class="text-button" type="button">Back to the question</button></div>
+<div class="contact-links"><a href="https://www.instagram.com/s_kunal_75_75/" target="_blank" rel="noopener noreferrer"><span><small>Instagram</small><strong>@s_kunal_75_75</strong></span></a><button id="number-toggle" type="button" class="number-toggle" aria-expanded="false" aria-controls="number-panel">Prefer my number?</button><div id="number-panel" hidden><span id="number">+1 519 731 0414</span><button id="copy-number" type="button">Copy</button><a class="sms" href="sms:+15197310414">Text me</a></div></div>
+</div>
+</section>
+<nav class="navigation" aria-label="Story navigation"><button id="back" class="secondary" type="button" disabled>Back</button><span class="nav-hint" id="hint">Tap the photo to skip or hold to pause</span><button id="next" type="button" class="primary">I'll take my chances</button></nav>
+</main>
+<footer><span>Made by Kunal, supervised by Oscar.</span><span>No analytics.</span></footer>
+</div><audio id="music" src="music.mp3" preload="none" loop></audio><noscript>Enable JavaScript to play this little story.</noscript>
+</body></html>
